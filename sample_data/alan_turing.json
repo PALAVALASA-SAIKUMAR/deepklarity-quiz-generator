@@ -1,0 +1,113 @@
+{
+  "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+  "title": "Alan Turing",
+  "summary": "Alan Mathison Turing (/ˈtjʊərɪŋ/; 23 June 1912 – 7 June 1954) was an English mathematician, computer scientist, logician, cryptanalyst, philosopher and theoretical biologist.[6] He was highly influential in the development of theoretical computer science, providing a formalisation of the concepts of algorithm and computation with the Turing machine, which can be considered a model of a general-purpose computer.[7][8][9] Turing is widely considered to be the father of theoretical computer science.[10]",
+  "key_entities": {
+    "people": [
+      "Alan Turing",
+      "Julius Mathison Turing",
+      "Ethel Sara Turing",
+      "John Ferrier Turing",
+      "Edwin Tenney Brewster",
+      "Albert Einstein",
+      "Gordon Brown",
+      "Queen Elizabeth II"
+    ],
+    "organizations": [
+      "Government Code and Cypher School",
+      "Hut 8",
+      "National Physical Laboratory",
+      "Computing Machine Laboratory",
+      "University of Manchester",
+      "King's College, Cambridge",
+      "Princeton University",
+      "Sherborne School"
+    ],
+    "locations": [
+      "London",
+      "Bletchley Park",
+      "Maida Vale",
+      "India",
+      "Dublin",
+      "Hastings",
+      "Guildford",
+      "Sherborne"
+    ]
+  },
+  "sections": [
+    "Introduction and Summary",
+    "Early Life and Family Background",
+    "Education and Early Scientific Interest",
+    "World War II and Cryptanalysis",
+    "Post-War Career and Computing",
+    "Mathematical Biology and Morphogenesis",
+    "Prosecution, Death, and Posthumous Legacy"
+  ],
+  "quiz": [
+    {
+      "question": "What is Alan Turing widely considered to be the father of?",
+      "options": [
+        "Theoretical computer science",
+        "Modern chemistry",
+        "Quantum physics",
+        "Evolutionary biology"
+      ],
+      "answer": "Theoretical computer science",
+      "difficulty": "easy",
+      "explanation": "The text states that Turing is widely considered to be the father of theoretical computer science due to his formalisation of the concepts of algorithm and computation."
+    },
+    {
+      "question": "During World War II, which section at Bletchley Park did Alan Turing lead?",
+      "options": [
+        "Hut 4",
+        "Hut 6",
+        "Hut 8",
+        "Hut 10"
+      ],
+      "answer": "Hut 8",
+      "difficulty": "medium",
+      "explanation": "Turing led Hut 8, which was the section responsible for German naval cryptanalysis."
+    },
+    {
+      "question": "Which book, discovered in 1922, did Turing credit with opening his eyes to science?",
+      "options": [
+        "The Origin of Species",
+        "Natural Wonders Every Child Should Know",
+        "Relativity: The Special and General Theory",
+        "Mathematical Principles of Natural Philosophy"
+      ],
+      "answer": "Natural Wonders Every Child Should Know",
+      "difficulty": "hard",
+      "explanation": "In 1922, Turing discovered 'Natural Wonders Every Child Should Know' by Edwin Tenney Brewster, which he credited with opening his eyes to science."
+    },
+    {
+      "question": "In 1948, Turing joined Max Newman's Computing Machine Laboratory at which institution?",
+      "options": [
+        "University of Cambridge",
+        "University of Oxford",
+        "University of Manchester",
+        "Princeton University"
+      ],
+      "answer": "University of Manchester",
+      "difficulty": "medium",
+      "explanation": "Turing joined Max Newman's Computing Machine Laboratory at the University of Manchester in 1948, where he contributed to early computer development."
+    },
+    {
+      "question": "What is the informal name of the 2017 UK law that retroactively pardoned men convicted under historical legislation outlawing homosexual acts?",
+      "options": [
+        "The Bletchley Park Act",
+        "The Alan Turing law",
+        "The Gordon Brown Act",
+        "The Royal Pardon Act"
+      ],
+      "answer": "The Alan Turing law",
+      "difficulty": "easy",
+      "explanation": "The term 'Alan Turing law' is used informally to refer to the 2017 UK law that retroactively pardoned men cautioned or convicted under historical legislation that outlawed homosexual acts."
+    }
+  ],
+  "related_topics": [
+    "Turing machine",
+    "Bletchley Park",
+    "Enigma machine"
+  ]
+}

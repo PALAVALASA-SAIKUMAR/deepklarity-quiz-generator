@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/MY%20PROJECTS/deepklarity_assignment/frontend/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepKlarity Quiz Generator</title>
+    <link href="./DeepKlarity Quiz Generator UnAn1_files/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./DeepKlarity Quiz Generator UnAn1_files/styles.css">
+</head>
+<body class="bg-light" style="">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">DeepKlarity AI Quiz Generator</h2>
+    
+    <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="generate-tab" data-bs-toggle="tab" data-bs-target="#generate" type="button" role="tab" aria-selected="true">Generate Quiz</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab" onclick="fetchHistory()" aria-selected="false" tabindex="-1">Past Quizzes</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+        
+        <div class="tab-pane fade active show" id="generate" role="tabpanel" aria-labelledby="generate-tab">
+            <div class="card shadow-sm p-4 mb-4">
+                <div class="input-group">
+                    <input type="text" id="urlInput" class="form-control" placeholder="Paste Wikipedia URL here...">
+                    <button class="btn btn-primary" onclick="generateQuiz()">Generate Quiz</button>
+                </div>
+                <div id="loadingIndicator" class="text-center mt-3 d-none">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2">Scraping and generating quiz using AI... This may take up to 30 seconds.</p>
+                </div>
+            </div>
+            
+            <div id="quizOutput" class="">
+        <div class="card shadow-sm mb-4 animate-fade-up" style="animation-delay: 0.1s">
+            <div class="card-body p-4">
+                <h3 class="card-title text-primary fw-bold">Alan Turing</h3>
+                <p class="card-text text-secondary lh-lg">Alan Mathison Turing (/ˈtjʊərɪŋ/; 23 June 1912&nbsp;– 7 June 1954) was an English mathematician, computer scientist, logician, cryptanalyst, philosopher and theoretical biologist.[6] He was highly influential in the development of theoretical computer science, providing a formalisation of the concepts of algorithm and computation with the Turing machine, which can be considered a model of a general-purpose computer.[7][8][9] Turing is widely considered to be the father of theoretical computer science.[10]</p>
+            </div>
+        </div>
+        <div class="row mb-5 animate-fade-up" style="animation-delay: 0.2s">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="card shadow-sm h-100 border-start border-4 border-primary bg-light">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-3">Key Entities</h5>
+                        <p class="mb-1"><strong>People:</strong> <span class="text-muted">Alan Turing, Julius Mathison Turing, Ethel Sara Turing, John Ferrier Turing, Edwin Tenney Brewster, Albert Einstein, Gordon Brown, Queen Elizabeth II</span></p>
+                        <p class="mb-1"><strong>Orgs:</strong> <span class="text-muted">Government Code and Cypher School, Hut 8, National Physical Laboratory, Computing Machine Laboratory, University of Manchester, King's College, Cambridge, Princeton University, Sherborne School</span></p>
+                        <p class="mb-0"><strong>Locations:</strong> <span class="text-muted">London, Bletchley Park, Maida Vale, India, Dublin, Hastings, Guildford, Sherborne</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100 border-start border-4 border-info bg-light">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-3">Related Topics</h5>
+                        <span class="badge bg-white text-primary border border-primary me-2 mb-2 p-2">Turing machine</span><span class="badge bg-white text-primary border border-primary me-2 mb-2 p-2">Bletchley Park</span><span class="badge bg-white text-primary border border-primary me-2 mb-2 p-2">Enigma machine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h4 class="mb-4 fw-bold animate-fade-up" style="animation-delay: 0.3s">Quiz Questions</h4>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.4s" id="qCard-0">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q1: What is Alan Turing widely considered to be the father of?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-0-o-0">
+                            <input type="radio" name="q-0" id="q-0-o-0" value="Theoretical computer science">
+                            <span>Theoretical computer science</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-0-o-1">
+                            <input type="radio" name="q-0" id="q-0-o-1" value="Modern chemistry">
+                            <span>Modern chemistry</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-0-o-2">
+                            <input type="radio" name="q-0" id="q-0-o-2" value="Quantum physics">
+                            <span>Quantum physics</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-0-o-3">
+                            <input type="radio" name="q-0" id="q-0-o-3" value="Evolutionary biology">
+                            <span>Evolutionary biology</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-0" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">The text states that Turing is widely considered to be the father of theoretical computer science due to his formalisation of the concepts of algorithm and computation.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">easy</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.5s" id="qCard-1">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q2: During World War II, which section at Bletchley Park did Alan Turing lead?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-1-o-0">
+                            <input type="radio" name="q-1" id="q-1-o-0" value="Hut 4">
+                            <span>Hut 4</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-1-o-1">
+                            <input type="radio" name="q-1" id="q-1-o-1" value="Hut 6">
+                            <span>Hut 6</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-1-o-2">
+                            <input type="radio" name="q-1" id="q-1-o-2" value="Hut 8">
+                            <span>Hut 8</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-1-o-3">
+                            <input type="radio" name="q-1" id="q-1-o-3" value="Hut 10">
+                            <span>Hut 10</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-1" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">Turing led Hut 8, which was the section responsible for German naval cryptanalysis.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">medium</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.6000000000000001s" id="qCard-2">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q3: Which book, discovered in 1922, did Turing credit with opening his eyes to science?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-2-o-0">
+                            <input type="radio" name="q-2" id="q-2-o-0" value="The Origin of Species">
+                            <span>The Origin of Species</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-2-o-1">
+                            <input type="radio" name="q-2" id="q-2-o-1" value="Natural Wonders Every Child Should Know">
+                            <span>Natural Wonders Every Child Should Know</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-2-o-2">
+                            <input type="radio" name="q-2" id="q-2-o-2" value="Relativity: The Special and General Theory">
+                            <span>Relativity: The Special and General Theory</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-2-o-3">
+                            <input type="radio" name="q-2" id="q-2-o-3" value="Mathematical Principles of Natural Philosophy">
+                            <span>Mathematical Principles of Natural Philosophy</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-2" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">In 1922, Turing discovered 'Natural Wonders Every Child Should Know' by Edwin Tenney Brewster, which he credited with opening his eyes to science.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">hard</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.7000000000000001s" id="qCard-3">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q4: In 1948, Turing joined Max Newman's Computing Machine Laboratory at which institution?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-3-o-0">
+                            <input type="radio" name="q-3" id="q-3-o-0" value="University of Cambridge">
+                            <span>University of Cambridge</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-3-o-1">
+                            <input type="radio" name="q-3" id="q-3-o-1" value="University of Oxford">
+                            <span>University of Oxford</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-3-o-2">
+                            <input type="radio" name="q-3" id="q-3-o-2" value="University of Manchester">
+                            <span>University of Manchester</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-3-o-3">
+                            <input type="radio" name="q-3" id="q-3-o-3" value="Princeton University">
+                            <span>Princeton University</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-3" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">Turing joined Max Newman's Computing Machine Laboratory at the University of Manchester in 1948, where he contributed to early computer development.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">medium</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.8s" id="qCard-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q5: What is the informal name of the 2017 UK law that retroactively pardoned men convicted under historical legislation outlawing homosexual acts?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-4-o-0">
+                            <input type="radio" name="q-4" id="q-4-o-0" value="The Bletchley Park Act">
+                            <span>The Bletchley Park Act</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-4-o-1">
+                            <input type="radio" name="q-4" id="q-4-o-1" value="The Alan Turing law">
+                            <span>The Alan Turing law</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-4-o-2">
+                            <input type="radio" name="q-4" id="q-4-o-2" value="The Gordon Brown Act">
+                            <span>The Gordon Brown Act</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-4-o-3">
+                            <input type="radio" name="q-4" id="q-4-o-3" value="The Royal Pardon Act">
+                            <span>The Royal Pardon Act</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-4" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">The term 'Alan Turing law' is used informally to refer to the 2017 UK law that retroactively pardoned men cautioned or convicted under historical legislation that outlawed homosexual acts.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">easy</span>
+                </div>
+            </div>
+        </div>
+    
+            <div class="text-center mt-5 mb-5 animate-fade-up" style="animation-delay: 1s">
+                <button class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow" id="submitQuizBtn" onclick="evaluateQuiz()">Submit Answers &amp; See Score</button>
+                <div id="quizScoreDisplay" class="d-none mt-4 p-4 rounded-4 shadow-sm bg-white"></div>
+            </div>
+        </div>
+        </div>
+
+        <div class="tab-pane fade" id="history" role="tabpanel" aria-labelledby="history-tab">
+            <div class="card shadow-sm p-4">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Article Title</th>
+                            <th>URL</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+            <tr>
+                <td>1</td>
+                <td><strong>Alan Turing</strong></td>
+                <td><a href="https://en.wikipedia.org/wiki/Alan_Turing" target="_blank" class="text-truncate d-inline-block" style="max-width: 200px;">https://en.wikipedia.org/wiki/Alan_Turing</a></td>
+                <td><button class="btn btn-sm btn-outline-primary" onclick="showDetails(0)">Details</button></td>
+            </tr>
+        
+            <tr>
+                <td>2</td>
+                <td><strong>Quantum computing</strong></td>
+                <td><a href="https://en.wikipedia.org/wiki/Quantum_computing" target="_blank" class="text-truncate d-inline-block" style="max-width: 200px;">https://en.wikipedia.org/wiki/Quantum_computing</a></td>
+                <td><button class="btn btn-sm btn-outline-primary" onclick="showDetails(1)">Details</button></td>
+            </tr>
+        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Quiz Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBodyContent">
+        <div class="card shadow-sm mb-4 animate-fade-up" style="animation-delay: 0.1s">
+            <div class="card-body p-4">
+                <h3 class="card-title text-primary fw-bold">Alan Turing</h3>
+                <p class="card-text text-secondary lh-lg">Alan Mathison Turing (/ˈtjʊərɪŋ/; 23 June 1912&nbsp;– 7 June 1954) was an English mathematician, computer scientist, logician, cryptanalyst, philosopher and theoretical biologist.[6] He was highly influential in the development of theoretical computer science, providing a formalisation of the concepts of algorithm and computation with the Turing machine, which can be considered a model of a general-purpose computer.[7][8][9] Turing is widely considered to be the father of theoretical computer science.[10]</p>
+            </div>
+        </div>
+        <div class="row mb-5 animate-fade-up" style="animation-delay: 0.2s">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="card shadow-sm h-100 border-start border-4 border-primary bg-light">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-3">Key Entities</h5>
+                        <p class="mb-1"><strong>People:</strong> <span class="text-muted">Alan Turing, Julius Mathison Turing, Ethel Sara Turing, John Ferrier Turing, Edwin Tenney Brewster, Albert Einstein, Gordon Brown, Queen Elizabeth II</span></p>
+                        <p class="mb-1"><strong>Orgs:</strong> <span class="text-muted">Government Code and Cypher School, Hut 8, National Physical Laboratory, Computing Machine Laboratory, University of Manchester, King's College, Cambridge, Princeton University, Sherborne School</span></p>
+                        <p class="mb-0"><strong>Locations:</strong> <span class="text-muted">London, Bletchley Park, Maida Vale, India, Dublin, Hastings, Guildford, Sherborne</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100 border-start border-4 border-info bg-light">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-3">Related Topics</h5>
+                        <span class="badge bg-white text-primary border border-primary me-2 mb-2 p-2">Turing machine</span><span class="badge bg-white text-primary border border-primary me-2 mb-2 p-2">Bletchley Park</span><span class="badge bg-white text-primary border border-primary me-2 mb-2 p-2">Enigma machine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h4 class="mb-4 fw-bold animate-fade-up" style="animation-delay: 0.3s">Quiz Questions</h4>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.4s" id="qCard-0">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q1: What is Alan Turing widely considered to be the father of?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-0-o-0">
+                            <input type="radio" name="q-0" id="q-0-o-0" value="Theoretical computer science">
+                            <span>Theoretical computer science</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-0-o-1">
+                            <input type="radio" name="q-0" id="q-0-o-1" value="Modern chemistry">
+                            <span>Modern chemistry</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-0-o-2">
+                            <input type="radio" name="q-0" id="q-0-o-2" value="Quantum physics">
+                            <span>Quantum physics</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-0-o-3">
+                            <input type="radio" name="q-0" id="q-0-o-3" value="Evolutionary biology">
+                            <span>Evolutionary biology</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-0" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">The text states that Turing is widely considered to be the father of theoretical computer science due to his formalisation of the concepts of algorithm and computation.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">easy</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.5s" id="qCard-1">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q2: During World War II, which section at Bletchley Park did Alan Turing lead?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-1-o-0">
+                            <input type="radio" name="q-1" id="q-1-o-0" value="Hut 4">
+                            <span>Hut 4</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-1-o-1">
+                            <input type="radio" name="q-1" id="q-1-o-1" value="Hut 6">
+                            <span>Hut 6</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-1-o-2">
+                            <input type="radio" name="q-1" id="q-1-o-2" value="Hut 8">
+                            <span>Hut 8</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-1-o-3">
+                            <input type="radio" name="q-1" id="q-1-o-3" value="Hut 10">
+                            <span>Hut 10</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-1" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">Turing led Hut 8, which was the section responsible for German naval cryptanalysis.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">medium</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.6000000000000001s" id="qCard-2">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q3: Which book, discovered in 1922, did Turing credit with opening his eyes to science?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-2-o-0">
+                            <input type="radio" name="q-2" id="q-2-o-0" value="The Origin of Species">
+                            <span>The Origin of Species</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-2-o-1">
+                            <input type="radio" name="q-2" id="q-2-o-1" value="Natural Wonders Every Child Should Know">
+                            <span>Natural Wonders Every Child Should Know</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-2-o-2">
+                            <input type="radio" name="q-2" id="q-2-o-2" value="Relativity: The Special and General Theory">
+                            <span>Relativity: The Special and General Theory</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-2-o-3">
+                            <input type="radio" name="q-2" id="q-2-o-3" value="Mathematical Principles of Natural Philosophy">
+                            <span>Mathematical Principles of Natural Philosophy</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-2" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">In 1922, Turing discovered 'Natural Wonders Every Child Should Know' by Edwin Tenney Brewster, which he credited with opening his eyes to science.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">hard</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.7000000000000001s" id="qCard-3">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q4: In 1948, Turing joined Max Newman's Computing Machine Laboratory at which institution?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-3-o-0">
+                            <input type="radio" name="q-3" id="q-3-o-0" value="University of Cambridge">
+                            <span>University of Cambridge</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-3-o-1">
+                            <input type="radio" name="q-3" id="q-3-o-1" value="University of Oxford">
+                            <span>University of Oxford</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-3-o-2">
+                            <input type="radio" name="q-3" id="q-3-o-2" value="University of Manchester">
+                            <span>University of Manchester</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-3-o-3">
+                            <input type="radio" name="q-3" id="q-3-o-3" value="Princeton University">
+                            <span>Princeton University</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-3" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">Turing joined Max Newman's Computing Machine Laboratory at the University of Manchester in 1948, where he contributed to early computer development.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">medium</span>
+                </div>
+            </div>
+        </div>
+    
+        <div class="card shadow-sm mb-4 quiz-card animate-fade-up" style="animation-delay: 0.8s" id="qCard-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Q5: What is the informal name of the 2017 UK law that retroactively pardoned men convicted under historical legislation outlawing homosexual acts?</h5>
+                <div class="mb-2">
+                    
+                        <label class="option-box w-100" id="box-q-4-o-0">
+                            <input type="radio" name="q-4" id="q-4-o-0" value="The Bletchley Park Act">
+                            <span>The Bletchley Park Act</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-4-o-1">
+                            <input type="radio" name="q-4" id="q-4-o-1" value="The Alan Turing law">
+                            <span>The Alan Turing law</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-4-o-2">
+                            <input type="radio" name="q-4" id="q-4-o-2" value="The Gordon Brown Act">
+                            <span>The Gordon Brown Act</span>
+                        </label>
+                    
+                        <label class="option-box w-100" id="box-q-4-o-3">
+                            <input type="radio" name="q-4" id="q-4-o-3" value="The Royal Pardon Act">
+                            <span>The Royal Pardon Act</span>
+                        </label>
+                    
+                </div>
+                <div id="explanation-4" class="alert alert-info border-0 mt-3 py-3 mb-0 d-none shadow-sm rounded-3">
+                    <strong class="text-info-emphasis">Explanation:</strong> <span class="text-dark">The term 'Alan Turing law' is used informally to refer to the 2017 UK law that retroactively pardoned men cautioned or convicted under historical legislation that outlawed homosexual acts.</span> <br>
+                    <span class="badge bg-secondary mt-2 text-uppercase">easy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<script src="./DeepKlarity Quiz Generator UnAn1_files/bootstrap.bundle.min.js.download"></script>
+<script src="./DeepKlarity Quiz Generator UnAn1_files/app.js"></script>
+
+</body></html>
